@@ -409,7 +409,7 @@ if (compAuditPtr == NULL){
     printf("--------------------------------------- \n");
     
     }
-3. **File : Prototype6.cpp** - structures integrated(department related,external/internal):
+3. **File : Prototype6.cpp and W13PrototypeFinale1.cpp** - structures integrated(department related,external/internal):
    ```
    typedef struct {
     int soc_cases;          // Ransom threats (5) OR high/critical severity
@@ -465,6 +465,14 @@ if (compAuditPtr == NULL){
     if (local_tm != NULL && strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S", local_tm) > 0) {
         printf("Session Completed At : %s\n", time_buf);
     }
+   ```
+   -counter for severity:
+   ```
+   
+    printf("                       CASES REPORTED PER SEVERITY\n\n");
+    printf("                       Low Severity         : %d\n", low_sev);
+    printf("                       Medium Severity      : %d\n", med_sev);
+    printf("                       Critical Severity    : %d\n\n", crit_sev);
    ```
    -department deployment and audit report added to printf:
    ```
