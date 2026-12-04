@@ -1,6 +1,10 @@
-# Cyber shield project - Azal's Part:
+# Cyber shield project 
 <br>
-Collaborated with Alishba Ali
+Group members:
+<br>
+Azal Rahman 26K-0617
+Alishba Ali 26K-0621
+<br>
 
 ## Project Overview
 "API" cases are reported.
@@ -10,7 +14,10 @@ from malware to unauthorized login attempts, or severe like fraud attempts and t
 <br> It is a small-scale prototype to assist in categorising of cases and proposing solutions from old successful cases, or
 <br> forwarding to relevant departments based on severity. <br> It logs cases with user information and description forming an audit history.
 
-## My Individual Contributions:
+## Individual Contributions:
+<br>
+
+## Azal Rahman:
 Below is a breakdown of features and updates I built across our weekly updates:
 <br>
 1. **File: Week08startcode.c** - Implemented a very basic structure for user interface
@@ -194,3 +201,7 @@ if (compAuditPtr == NULL){
              fprintf(compAuditPtr,"---------------------------------------------------\n");
              fclose(compAuditPtr);
         }
+```
+## Contributions - Alishba Ali:
+1. **File: ProjectPrototype1.cpp** - Buffer concept, amended the whole skeleton of code (prompting user for input)
+
