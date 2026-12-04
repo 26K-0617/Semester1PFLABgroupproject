@@ -409,5 +409,71 @@ if (compAuditPtr == NULL){
     printf("--------------------------------------- \n");
     
     }
-3. **File : 
+3. **File : Prototype6.cpp** - structures integrated(department related,external/internal):
+   ```
+   typedef struct {
+    int soc_cases;          // Ransom threats (5) OR high/critical severity
+    int sec_eng_cases;      // Data breach (1), credentials leak (3), malware (4)
+    int grc_cases;          // Internal case (1) OR employee reporter (1)
+    int internal_cases;     // Total internal cases in session
+    int external_cases;     // Total external cases in session
+    int total_deployments;  // Total incidents processed in session
+   } DeptAuditReport;
 
+   ```
+   -Recursive function for score cascading:
+   ```
+   // Recursively sums risk across 'hops' of lateral spread (base case: hops <= 0)
+   int calcCascadeScore(int base_weight, int hops) {
+    if (hops <= 0) {
+        return 0;
+    }
+    return (base_weight * hops) + calcCascadeScore(base_weight, hops - 1);
+   }
+   ```
+   ```calling recursive function:
+          if (impact_scale >= 2) {
+            int hops = (impact_scale == 3) ? 3 : 2;
+            cascade_score = calcCascadeScore(threat_choice, hops);
+            printf("Cascade Risk Score (%d hops): %d\n", hops, cascade_score);
+        }
+   ```
+   -amendments into loop to handle the new additions:
+   ```
+   // Loop runs 'n' times for multiple case reporting
+    for (int i = 0; i < n; i++) {
+        int user_type = 0;     // 1 = Employee, 2 = Client
+        int case_origin = 0;   // 1 = Company's internal tragedy, 2 = External case
+        int threat_choice = 0; // 1 to 5 for threats
+        int impact_scale = 0;  // 1 = Single user, 2 = Handful, 3 = Company-wide
+        int is_high_crit = 0;  // Tracks if this case is high/critical severity
+        int cascade_score = 0; // Recursive multi-hop escalation score
+
+        char user_id[100];
+        char description[500];
+
+        printf("\n--- Reporting Case %d of %d ---\n", i + 1, n);
+
+        // --- STEP 1: Identification ---
+   ```
+   -included time and date stamps:
+   ```
+    time_t now = time(NULL);
+    struct tm *local_tm = localtime(&now);
+    char time_buf[64];
+
+    if (local_tm != NULL && strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S", local_tm) > 0) {
+        printf("Session Completed At : %s\n", time_buf);
+    }
+   ```
+   -department deployment and audit report added to printf:
+   ```
+    printf("                  DEPARTMENT DEPLOYMENT & AUDIT REPORT\n");
+    printf("           Total Cases Processed : %d (Internal: %d | External: %d)\n",
+           audit.total_deployments, audit.internal_cases, audit.external_cases);
+    printf("SOC                  : %d\n", audit.soc_cases);
+    printf("SecEng               : %d\n", audit.sec_eng_cases);
+    printf("GRC                  : %d\n", audit.grc_cases);
+   ```
+   
+ 
