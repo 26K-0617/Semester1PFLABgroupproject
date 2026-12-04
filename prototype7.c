@@ -178,7 +178,7 @@ int main(void) {
         printf("Description           : %s\n", description);
 
         printf("\n\n                         Suggestive Deployment:                              \n");
-//2 files for filing inside forloop so that variables dont get overwritten
+//filing inside forloop so that variables dont get overwritten
         //FILING INTEGRATION:  1.case audit (logs all the cases)
         FILE *caseAuditPtr = fopen("case_audit.txt","a");
         if (caseAuditPtr == NULL){
@@ -195,27 +195,7 @@ int main(void) {
         }
        
         printf("-----------------------------------------------------------------------------\n");
-        //FILING 2: Risky cases only are forwarded to authorities
-        if(is_high_crit==1){
-            FILE *riskyPtr= fopen("to_authorities.txt", "a");
-            if(riskyPtr ==NULL){
-                printf("File opening failed\n");
-                return 1;
-            }else{
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                fprintf(riskyPtr,"HIGH/CRITICAL CASES: FORWARD TO AUTHORITIES\n");
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                fprintf(riskyPtr, " Reporter type: %s\n",(user_type==1)?"Employee":"Client");
-                fprintf(riskyPtr, " Identifier: %s\n",(user_id));
-                fprintf(riskyPtr,"Scope             : %s\n", (case_origin == 1) ? "Company Internal Tragedy" : "External Case");
-                fprintf(riskyPtr,"Threat Category: %s\n",(threat_choice==1)?"Breach":(threat_choice==2)?"Fraud":(threat_choice==3)?"Creds":(threat_choice==4)? "Malware":"Ransom");
-                fprintf(riskyPtr,"Cascade Score  : %d\n",cascade_score);
-                fprintf(riskyPtr,"Description  : %s\n", description);
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                 fclose(riskyPtr); 
-            }
-            printf("\nDue to it being a high risk case, the details have been forwarded to 'to_authorities.txt'\n");
-        }
+       
 
         switch (threat_choice) {
             case 1: // Data Breach
@@ -387,7 +367,7 @@ int main(void) {
     if (local_tm != NULL && strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S", local_tm) > 0) {
         printf("Session Completed At : %s\n", time_buf);
     }
-//FILING 3: to companyaudit 'appends each session'
+//FILING 2: to companyaudit 'appends each session'
 //at end after every increment counter gives final result of 'one session' with user
 //user enters n=4 after 4th done then one final output goes to company-audit.txt
 FILE *compAuditPtr =fopen("company_audit.txt","a");
@@ -407,4 +387,5 @@ if (compAuditPtr == NULL){
         }
     return 0;
 }   
+
 
