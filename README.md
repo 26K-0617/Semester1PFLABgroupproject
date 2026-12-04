@@ -159,7 +159,7 @@ Below is a breakdown of features and updates I built across our weekly updates:
    }
    //call
       maskCardNumber(user_id);
-6. **File: prototype7.c** - Integrated filing with 3 files using the appending mode
+6. **File: PFlabFINAL.c** - Integrated filing with 3 files using the appending mode
 ``` FILE *caseAuditPtr = fopen("case_audit.txt","a");
 //FILING 1:
         if (caseAuditPtr == NULL){
@@ -176,28 +176,9 @@ Below is a breakdown of features and updates I built across our weekly updates:
         }
        
         printf("-----------------------------------------------------------------------------\n");
-        //FILING 2:
-        if(is_high_crit==1){
-            FILE *riskyPtr= fopen("to_authorities.txt", "a");
-            if(riskyPtr ==NULL){
-                printf("File opening failed\n");
-                return 1;
-            }else{
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                fprintf(riskyPtr,"HIGH/CRITICAL CASES: FORWARD TO AUTHORITIES\n");
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                fprintf(riskyPtr, " Reporter type: %s\n",(user_type==1)?"Employee":"Client");
-                fprintf(riskyPtr, " Identifier: %s\n",(user_id));
-                fprintf(riskyPtr,"Scope             : %s\n", (case_origin == 1) ? "Company Internal Tragedy" : "External Case");
-                fprintf(riskyPtr,"Threat Category: %s\n",(threat_choice==1)?"Breach":(threat_choice==2)?"Fraud":(threat_choice==3)?"Creds":(threat_choice==4)? "Malware":"Ransom");
-                fprintf(riskyPtr,"Cascade Score  : %d\n",cascade_score);
-                fprintf(riskyPtr,"Description  : %s\n", description);
-                fprintf(riskyPtr, "---------------------------------------------------\n");
-                 fclose(riskyPtr); 
-            }
-            printf("\nDue to it being a high risk case, the details have been forwarded to 'to_authorities.txt'\n");
-        }
-//FILING 3:
+       
+       
+//FILING 2:
 FILE *compAuditPtr =fopen("company_audit.txt","a");
 if (compAuditPtr == NULL){
             printf("File opening failed\n");
